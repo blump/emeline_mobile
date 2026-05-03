@@ -2,6 +2,8 @@ package com.example.mediatekformationmobile.view;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -24,7 +26,12 @@ import java.util.List;
  */
 public class FormationsActivity extends AppCompatActivity implements IFormationsView {
 
+    public static final String EXTRA_AFFICHER_FAVORIS = "afficherFavoris";
+
     private FormationsPresenter presenter;
+    private EditText txtFiltre;
+    private Button btnFiltrer;
+    private RecyclerView lstFormations;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +50,21 @@ public class FormationsActivity extends AppCompatActivity implements IFormations
      * Traitements nécessaires dès la création de l'activity
      */
     private void init(){
-        presenter = new FormationsPresenter(this);
-        presenter.chargerFormations();
+        chargeObjetsGraphiques();
+        presenter = new FormationsPresenter(this, getApplicationContext());
+        btnFiltrer.setOnClickListener(v -> presenter.filtrerFormations(txtFiltre.getText().toString()));
+        boolean afficherFavoris = getIntent().getBooleanExtra(EXTRA_AFFICHER_FAVORIS, false);
+        presenter.chargerFormations(afficherFavoris);
+    }
+
+    /**
+     * Récupération des objets graphiques.
+     */
+    private void chargeObjetsGraphiques() {
+        txtFiltre = findViewById(R.id.txtFiltre);
+        btnFiltrer = findViewById(R.id.btnFiltrer);
+        lstFormations = findViewById(R.id.lstFormations);
+        lstFormations.setLayoutManager(new LinearLayoutManager(FormationsActivity.this));
     }
 
     /**
@@ -53,12 +73,14 @@ public class FormationsActivity extends AppCompatActivity implements IFormations
      * @param formations
      */
     @Override
-    public void afficherListe(List formations) {
+    public void afficherListe(List<Formation> formations) {
         if (formations != null){
-            RecyclerView lstHisto = (RecyclerView) findViewById(R.id.lstFormations);
-            FormationListAdapter adapter = new FormationListAdapter(formations, FormationsActivity.this);
-            lstHisto.setAdapter(adapter);
-            lstHisto.setLayoutManager(new LinearLayoutManager(FormationsActivity.this));
+            FormationListAdapter adapter = new FormationListAdapter(
+                    formations,
+                    FormationsActivity.this,
+                    presenter::basculerFavori
+            );
+            lstFormations.setAdapter(adapter);
         }
     }
 

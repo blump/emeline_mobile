@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.mediatekformationmobile.R;
 import com.example.mediatekformationmobile.contract.IFormationsView;
 import com.example.mediatekformationmobile.model.Formation;
-import com.example.mediatekformationmobile.presenter.FormationsPresenter;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -24,15 +23,26 @@ public class FormationListAdapter extends RecyclerView.Adapter<FormationListAdap
 
     private List<Formation> formations;
     private IFormationsView vue;
+    private OnFavoriClickListener favoriClickListener;
+
+    public interface OnFavoriClickListener {
+        void onFavoriClick(Formation formation);
+    }
 
     /**
      * Constructeur : valorise les propriétés privées
-     * @param formations
-     * @param vue
+     * @param formations formations à afficher
+     * @param vue vue qui reçoit les demandes de navigation
+     * @param favoriClickListener gestionnaire des clics sur les favoris
      */
-    public FormationListAdapter(List<Formation> formations, IFormationsView vue){
+    public FormationListAdapter(
+            List<Formation> formations,
+            IFormationsView vue,
+            OnFavoriClickListener favoriClickListener
+    ){
         this.formations = formations;
         this.vue = vue;
+        this.favoriClickListener = favoriClickListener;
     }
 
     /**
@@ -61,15 +71,18 @@ public class FormationListAdapter extends RecyclerView.Adapter<FormationListAdap
      */
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        Formation formation = formations.get(position);
         // récupération du titre pour l'affichage
-        String title = formations.get(position).getTitle();
+        String title = formation.getTitle();
         holder.txtListeTitle.setText(title);
         // récupération de la date pour l'affichage
-        Date publishedAt = formations.get(position).getPublishedAt();
+        Date publishedAt = formation.getPublishedAt();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        String dateFormatee = sdf.format(publishedAt);
+        String dateFormatee = publishedAt == null ? "" : sdf.format(publishedAt);
         holder.txtListPublishedAt.setText(dateFormatee);
-
+        int imageFavori = formation.isFavori() ? R.drawable.coeur_rouge : R.drawable.coeur_gris;
+        holder.btnListFavori.setImageResource(imageFavori);
+        holder.btnListFavori.setContentDescription(formation.isFavori() ? "Retirer des favoris" : "Ajouter aux favoris");
     }
 
     /**
@@ -89,7 +102,6 @@ public class FormationListAdapter extends RecyclerView.Adapter<FormationListAdap
         public final ImageButton btnListFavori;
         public final TextView txtListPublishedAt;
         public final TextView txtListeTitle;
-        private FormationsPresenter presenter;
 
         /**
          * Constructeur : crée un lien avec les objets graphiques de la ligne
@@ -107,18 +119,29 @@ public class FormationListAdapter extends RecyclerView.Adapter<FormationListAdap
          * initialisations
          */
         private void init(){
-            presenter = new FormationsPresenter(vue);
-            txtListeTitle.setOnClickListener(v -> txtListeTitleOrPublishedAt_clic());
-            txtListPublishedAt.setOnClickListener(v -> txtListeTitleOrPublishedAt_clic());
+            itemView.setOnClickListener(v -> ligne_clic());
+            btnListFavori.setOnClickListener(v -> btnListFavori_clic());
         }
 
         /**
-         * Clic sur un des textes de la ligne :
+         * Clic sur la ligne :
          * transfert de la formation vers l'activity UneFormationActivity
          */
-        private void txtListeTitleOrPublishedAt_clic(){
+        private void ligne_clic(){
             int position = getBindingAdapterPosition();
-            presenter.transfertFormation(formations.get(position));
+            if (position != RecyclerView.NO_POSITION) {
+                vue.transfertFormation(formations.get(position));
+            }
+        }
+
+        /**
+         * Clic sur le coeur : ajout ou retrait des favoris.
+         */
+        private void btnListFavori_clic() {
+            int position = getBindingAdapterPosition();
+            if (position != RecyclerView.NO_POSITION) {
+                favoriClickListener.onFavoriClick(formations.get(position));
+            }
         }
 
     }

@@ -23,6 +23,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ems="10"
+                android:hint="@string/filtre_hint"
+                android:importantForAutofill="no"
                 android:inputType="textPersonName" />
 
             <Button
@@ -32,7 +34,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="@color/teal_200"
                 android:fontFamily="sans-serif-medium"
-                android:text="filtrer"
+                android:text="@string/filtrer"
                 android:textColor="@color/teal_700"
                 android:textStyle="bold" />
         </LinearLayout>

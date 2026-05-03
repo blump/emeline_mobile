@@ -2,20 +2,21 @@
 Cette application mobile permet d'accéder aux vidéos des formations proposées par la médiathèque.
 ## Fonctionnalités
 L'application permet de consulter la liste des titres des formations mises à disposition (récupérées dans la base de données distante, via une API REST).<br>
+La liste peut être filtrée par titre, sans tenir compte de la casse. L'utilisateur peut aussi mémoriser des formations en favoris ; les identifiants favoris sont conservés dans une base SQLite locale et synchronisés avec la liste distante au chargement.<br>
 En sélectionnant un titre, une page présente plus de détails sur la formation et le clic sur l'image permet d'accéder à la page de diffusion de la vidéo à partir de son adresse en ligne.
 ### Page 1 : l'accueil
 La page d'accueil présente le menu :<br>
 . "les formations" : avec en dessous, une image cliquable qui permet d'accéder à la page des formations.<br>
-. "mes favoris" : avec en dessous, une image cliquable, non encore opérationnelle.<br>
+. "mes favoris" : avec en dessous, une image cliquable qui permet d'accéder à la page des formations favorites.<br>
 ![img1](https://github.com/user-attachments/assets/8d25dbea-89a6-44a8-a969-fc508b933f96)
 <br>
 Le code se trouve dans MainActivity lié au layout activity_main.<br>	 
 ### Page 2 : les formations
 La page des formations affiche la liste des formations avec, sur chaque ligne :<br>
-. un cœur actuellement non opérationnel, qui permettra de sélectionner les favoris ;<br>
+. un cœur qui permet d'ajouter ou retirer la formation des favoris ;<br>
 . la date de la formation et, en dessous, son titre en plus gros.<br>
 La liste est triée sur la date de parution, dans l'ordre inverse (la plus récente en premier).<br>
-Au-dessus de la liste, une zone de saisie et un bouton "filtrer" doit permettre de filtrer les lignes sur le titre (en tapant une partie du titre, la casse n'est pas prise en compte). Si le bouton "filtrer" est utilisé alors que la zone de saisie est vide, toutes les formations devront être à nouveau affichées. La fonctionnalité n'est pas encore implémentée.<br>
+Au-dessus de la liste, une zone de saisie et un bouton "filtrer" permettent de filtrer les lignes sur le titre (en tapant une partie du titre, la casse n'est pas prise en compte). Si le bouton "filtrer" est utilisé alors que la zone de saisie est vide, toutes les formations sont à nouveau affichées.<br>
 Le clic sur une date ou un titre de formation permet d'accéder à la page suivante de la présentation du détail d'une formation.<br>
 Le clic sur la flèche à gauche du titre permet de revenir au menu (cette possibilité est définie dans le manifest).<br>
 ![img2](https://github.com/user-attachments/assets/d1de5f62-eb71-45ab-a991-f899e9c1bbf6)
@@ -38,6 +39,16 @@ Pour que la vidéo soit la plus grande possible, la barre du haut a été suppri
 ![img4](https://github.com/user-attachments/assets/d8e50a00-8823-4954-9027-25833232433a)
 <br>
 Le code se trouve dans VideoActivity lié au layout activity_video.
+## Favoris
+Les favoris sont stockés dans une base locale SQLite `mediatekformationmobile.db`, table `favoris`, qui ne contient que les identifiants des formations favorites.<br>
+Au chargement des formations, l'application compare les favoris locaux avec les formations reçues depuis l'API. Si un identifiant favori ne correspond plus à aucune formation distante, il est supprimé localement. L'application mobile ne modifie jamais la base distante.<br>
+## Tests et documentation
+Les tests unitaires de la classe `Formation` se trouvent dans `app/src/test/java/com/example/mediatekformationmobile/model/FormationTest.java`.<br>
+Le scénario de navigation instrumenté se trouve dans `app/src/androidTest/java/com/example/mediatekformationmobile/NavigationInstrumentedTest.java`.<br>
+Documents complémentaires :<br>
+. documentation technique : `docs/documentation-technique.md`<br>
+. scénario de tests fonctionnels : `docs/scenario-tests-fonctionnels.md`<br>
+. trame de vidéo utilisateur : `docs/documentation-utilisateur-video.md`<br>
 ## Base de données
 La base de données 'mediatekformation' est au format MySQL. Elle est aussi utilisée pour l'application web.<br>
 Elle contient plusieurs tables mais une seule est utile pour l'application mobile : la table 'formation' dont voici la structure :<br>

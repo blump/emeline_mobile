@@ -53,16 +53,18 @@ public class MainActivity extends AppCompatActivity {
      * Demande de création des écoutes sur les boutons
      */
     private void creerMenu(){
-        btnFormations.setOnClickListener(v -> ecouteMenu(FormationsActivity.class));
-
+        btnFormations.setOnClickListener(v -> ecouteMenu(false));
+        btnFavoris.setOnClickListener(v -> ecouteMenu(true));
     }
 
     /**
-     * Ouvre l'activity correspondant au paramètre
-     * @param classe
+     * Ouvre l'activity des formations.
+     *
+     * @param afficherFavoris vrai pour afficher uniquement les favoris
      */
-    private void ecouteMenu(Class classe){
-        Intent intent = new Intent(MainActivity.this, classe);
+    private void ecouteMenu(boolean afficherFavoris){
+        Intent intent = new Intent(MainActivity.this, FormationsActivity.class);
+        intent.putExtra(FormationsActivity.EXTRA_AFFICHER_FAVORIS, afficherFavoris);
         startActivity(intent);
     }
 }

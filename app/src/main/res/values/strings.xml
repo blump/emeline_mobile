@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">mediatekformationmobile</string>
+    <string name="formations">les formations</string>
+    <string name="favoris">mes favoris</string>
+    <string name="filtre_hint">Filtrer par titre</string>
+    <string name="filtrer">filtrer</string>
+    <string name="description">Description :</string>
+    <string name="formation_picture">Image de la formation</string>
+    <string name="ajouter_favori">Ajouter aux favoris</string>
 </resources>

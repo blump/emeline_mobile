@@ -24,7 +24,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="bottom|center_horizontal"
-                android:text="les formations"
+                android:text="@string/formations"
                 android:textSize="34sp" />
 
             <ImageButton
@@ -33,6 +33,7 @@
                 android:layout_height="match_parent"
                 android:adjustViewBounds="true"
                 android:background="@color/white"
+                android:contentDescription="@string/formations"
                 android:scaleType="centerInside"
                 android:src="@drawable/menu1" />
         </LinearLayout>
@@ -49,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="bottom|center_horizontal"
-                android:text="mes favoris"
+                android:text="@string/favoris"
                 android:textSize="34sp" />
 
             <ImageButton
@@ -58,6 +59,7 @@
                 android:layout_height="match_parent"
                 android:adjustViewBounds="true"
                 android:background="@color/white"
+                android:contentDescription="@string/favoris"
                 android:scaleType="centerInside"
                 android:src="@drawable/menu2" />
         </LinearLayout>

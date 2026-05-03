@@ -16,7 +16,7 @@ public interface IRequestApi {
      *         (la réponse au format ApirResponse dont la partie result
      *         contiendra une liste de Formations)
      */
-    @GET("formation")
+    @GET("src/index.php?table=formation")
     Call<ResponseApi<List<Formation>>> getFormations();
 
 }

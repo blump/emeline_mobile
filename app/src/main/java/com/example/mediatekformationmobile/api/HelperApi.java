@@ -25,11 +25,11 @@ public class HelperApi {
         call.enqueue(new Callback<ResponseApi<T>>() {
             @Override
             public void onResponse(Call<ResponseApi<T>> call, Response<ResponseApi<T>> response) {
-                Log.d("API", "code : " + response.body().getCode() +
-                        " message : " + response.body().getMessage() +
-                        " result : " + response.body().getResult()
-                );
                 if (response.isSuccessful() && response.body() != null) {
+                    Log.d("API", "code : " + response.body().getCode() +
+                            " message : " + response.body().getMessage() +
+                            " result : " + response.body().getResult()
+                    );
                     callback.onSuccess(response.body().getResult());
                 } else {
                     callback.onError();
